@@ -23,9 +23,17 @@
     <button id="button10" onclick="button10()"> </button>
     <button id="rerollbutton" onclick="reroll()">Reroll</button>
     <h1 id="winh"> </h1>
+    <label for="choice" id="choicelabel">Choose amount of dices:</label>
+    <select id="choice">
+        <option value="ten">10 dices</option>
+        <option value="five">5 dices</option>
+    </select>
 </body>
 <script>
-    const pregen = Math.floor(Math.random() * 10) + 1; // TODO: Clean all of these up
+    let isitfive = false;
+    let isitten = true; // default
+    let choice = document.getElementById("choice").value;
+    const pregen = Math.floor(Math.random() * 10) + 1;
     document.getElementById("button1").innerText = pregen;
     const pregen2 = Math.floor(Math.random() * 10) + 1;
     document.getElementById("button2").innerText = pregen2;
@@ -36,14 +44,14 @@
     const pregen5 = Math.floor(Math.random() * 10) + 1;
     document.getElementById("button5").innerText = pregen5;
     const pregen6 = Math.floor(Math.random() * 10) + 1;
-    document.getElementById("button6").innerText = pregen6;
     const pregen7 = Math.floor(Math.random() * 10) + 1;
-    document.getElementById("button7").innerText = pregen7;
     const pregen8 = Math.floor(Math.random() * 10) + 1;
-    document.getElementById("button8").innerText = pregen8;
     const pregen9 = Math.floor(Math.random() * 10) + 1;
-    document.getElementById("button9").innerText = pregen9;
     const pregen10 = Math.floor(Math.random() * 10) + 1;
+    document.getElementById("button6").innerText = pregen6;
+    document.getElementById("button7").innerText = pregen7;
+    document.getElementById("button8").innerText = pregen8;
+    document.getElementById("button9").innerText = pregen9;
     document.getElementById("button10").innerText = pregen10;
     let button1locked = false;
     let button1value = pregen;
@@ -67,15 +75,33 @@
     let button10value = pregen10;
     let gamehasstarted = false;
     function checkifwin() {
-        if (button1value == button2value && button2value == button3value && button3value == button4value && button4value == button5value && button5value == button6value && button6value == button7value && button7value == button8value && button8value == button9value && button9value == button10value) {
-            if (gamehasstarted) { // just in case, if you actually got these all before the game even started then I would be shocked
-                document.getElementById("winh").textContent = "You win!";
+        if (choice === 'ten') {
+            if (button1value == button2value && button2value == button3value && button3value == button4value && button4value == button5value && button5value == button6value && button6value == button7value && button7value == button8value && button8value == button9value && button9value == button10value) {
+                if (gamehasstarted) { // just in case, if you actually got these all before the game even started then I would be shocked
+                    document.getElementById("winh").textContent = "You win!";
+                }
+            }
+        } else if (choice === 'five') {
+            if (button1value == button2value && button2value == button3value && button3value == button4value && button4value == button5value) {
+                if (gamehasstarted) { // just in case, if you actually got these all before the game even started then I would be shocked
+                    document.getElementById("winh").textContent = "You win!";
+                }
             }
         }
     }
     function reroll() {
         if (gamehasstarted == false) {
+            choice = document.getElementById("choice").value;
             gamehasstarted = true;
+            if (choice == 'five') {
+                document.getElementById("button6").style.display = "none";
+                document.getElementById("button7").style.display = "none";
+                document.getElementById("button8").style.display = "none";
+                document.getElementById("button9").style.display = "none";
+                document.getElementById("button10").style.display = "none";
+            }
+            document.getElementById("choicelabel").style.display = "none";
+            document.getElementById("choice").style.display = "none";
             document.getElementById("startText").textContent = "Roll until all dices are the same. Click each dice to freeze it at its current value between rolls.";
         }
         const gen = Math.floor(Math.random() * 10) + 1;
@@ -98,25 +124,27 @@
         if (!button5locked) {
             document.getElementById("button5").innerText = gen5;
         }
-        const gen6 = Math.floor(Math.random() * 10) + 1;
-        if (!button6locked) {
-            document.getElementById("button6").innerText = gen6;
-        }
-        const gen7 = Math.floor(Math.random() * 10) + 1;
-        if (!button7locked) {
-            document.getElementById("button7").innerText = gen7;
-        }
-        const gen8 = Math.floor(Math.random() * 10) + 1;
-        if (!button8locked) {
-            document.getElementById("button8").innerText = gen8;
-        }
-        const gen9 = Math.floor(Math.random() * 10) + 1;
-        if (!button9locked) {
-            document.getElementById("button9").innerText = gen9;
-        }
-        const gen10 = Math.floor(Math.random() * 10) + 1;
-        if (!button10locked) {
-            document.getElementById("button10").innerText = gen10;
+        if (choice === 'ten') {
+            const gen6 = Math.floor(Math.random() * 10) + 1;
+            if (!button6locked) {
+                document.getElementById("button6").innerText = gen6;
+            }
+            const gen7 = Math.floor(Math.random() * 10) + 1;
+            if (!button7locked) {
+                document.getElementById("button7").innerText = gen7;
+            }
+            const gen8 = Math.floor(Math.random() * 10) + 1;
+            if (!button8locked) {
+                document.getElementById("button8").innerText = gen8;
+            }
+            const gen9 = Math.floor(Math.random() * 10) + 1;
+            if (!button9locked) {
+                document.getElementById("button9").innerText = gen9;
+            }
+            const gen10 = Math.floor(Math.random() * 10) + 1;
+            if (!button10locked) {
+                document.getElementById("button10").innerText = gen10;
+            }
         }
     }
     function button1() {
@@ -185,7 +213,7 @@
         }
     }
     function button6() {
-        if (gamehasstarted) {
+        if (gamehasstarted && choice === 'ten') {
             if (!button6locked) {
                 document.getElementById("button6").style.color = "green";
                 button6locked = true;
@@ -198,7 +226,7 @@
         }
     }
     function button7() {
-        if (gamehasstarted) {
+        if (gamehasstarted && choice === 'ten') {
             if (!button7locked) {
                 document.getElementById("button7").style.color = "green";
                 button7locked = true;
@@ -211,7 +239,7 @@
         }
     }
     function button8() {
-        if (gamehasstarted) {
+        if (gamehasstarted && choice === 'ten') {
             if (!button8locked) {
                 document.getElementById("button8").style.color = "green";
                 button8locked = true;
@@ -224,7 +252,7 @@
         }
     }
     function button9() {
-        if (gamehasstarted) {
+        if (gamehasstarted && choice === 'ten') {
             if (!button9locked) {
                 document.getElementById("button9").style.color = "green";
                 button9locked = true;
@@ -237,7 +265,7 @@
         }
     }
     function button10() {
-        if (gamehasstarted) {
+        if (gamehasstarted && choice === 'ten') {
             if (!button10locked) {
                 document.getElementById("button10").style.color = "green";
                 button10locked = true;

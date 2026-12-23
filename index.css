@@ -21,3 +21,8 @@ button {
     top: 160px;
     left: 8px;
 }
+
+#winh {
+    position: relative;
+    top: 30px;
+}

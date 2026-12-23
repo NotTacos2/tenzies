@@ -8,8 +8,8 @@
 </head>
 <body>
     <h1>Tenzies</h1>
-    <p>Roll until all dices are the same. Click each dice to
-       freeze it at its current value between rolls.
+    <p id="startText">Roll until all dices are the same. Click each dice to
+       freeze it at its current value between rolls. Press reroll to start the game.
     </p>
     <button id="button1" onclick="button1()"> </button>
     <button id="button2" onclick="button2()"> </button>
@@ -22,6 +22,7 @@
     <button id="button9" onclick="button9()"> </button>
     <button id="button10" onclick="button10()"> </button>
     <button id="rerollbutton" onclick="reroll()">Reroll</button>
+    <h1 id="winh"> </h1>
 </body>
 <script>
     const pregen = Math.floor(Math.random() * 10) + 1; // TODO: Clean all of these up
@@ -64,12 +65,19 @@
     let button9value = pregen9;
     let button10locked = false;
     let button10value = pregen10;
+    let gamehasstarted = false;
     function checkifwin() {
         if (button1value == button2value && button2value == button3value && button3value == button4value && button4value == button5value && button5value == button6value && button6value == button7value && button7value == button8value && button8value == button9value && button9value == button10value) {
-            console.log("you win!");
+            if (gamehasstarted) { // just in case, if you actually got these all before the game even started then I would be shocked
+                document.getElementById("winh").textContent = "You win!";
+            }
         }
     }
     function reroll() {
+        if (gamehasstarted == false) {
+            gamehasstarted = true;
+            document.getElementById("startText").textContent = "Roll until all dices are the same. Click each dice to freeze it at its current value between rolls.";
+        }
         const gen = Math.floor(Math.random() * 10) + 1;
         if (!button1locked) {
             document.getElementById("button1").innerText = gen;
@@ -112,113 +120,133 @@
         }
     }
     function button1() {
-        if (!button1locked) {
-            document.getElementById("button1").style.color = "green";
-            button1locked = true;
-            button1value = document.getElementById("button1").innerText;
-            checkifwin();
-        } else {
-            document.getElementById("button1").style.color = "black";
-            button1locked = false;
+        if (gamehasstarted) {
+            if (!button1locked) {
+                document.getElementById("button1").style.color = "green";
+                button1locked = true;
+                button1value = document.getElementById("button1").innerText;
+                checkifwin();
+            } else {
+                document.getElementById("button1").style.color = "black";
+                button1locked = false;
+            }
         }
     }
     function button2() {
-        if (!button2locked) {
-            document.getElementById("button2").style.color = "green";
-            button2locked = true;
-            button2value = document.getElementById("button2").innerText;
-            checkifwin();
-        } else {
-            document.getElementById("button2").style.color = "black";
-            button2locked = false;
+        if (gamehasstarted) {
+            if (!button2locked) {
+                document.getElementById("button2").style.color = "green";
+                button2locked = true;
+                button2value = document.getElementById("button2").innerText;
+                checkifwin();
+            } else {
+                document.getElementById("button2").style.color = "black";
+                button2locked = false;
+            }
         }
     }
     function button3() {
-        if (!button3locked) {
-            document.getElementById("button3").style.color = "green";
-            button3locked = true;
-            button3value = document.getElementById("button3").innerText;
-            checkifwin();
-        } else {
-            document.getElementById("button3").style.color = "black";
-            button3locked = false;
+        if (gamehasstarted) {
+            if (!button3locked) {
+                document.getElementById("button3").style.color = "green";
+                button3locked = true;
+                button3value = document.getElementById("button3").innerText;
+                checkifwin();
+            } else {
+                document.getElementById("button3").style.color = "black";
+                button3locked = false;
+            }
         }
     }
     function button4() {
-        if (!button4locked) {
-            document.getElementById("button4").style.color = "green";
-            button4locked = true;
-            button4value = document.getElementById("button4").innerText;
-            checkifwin();
-        } else {
-            document.getElementById("button4").style.color = "black";
-            button4locked = false;
+        if (gamehasstarted) {
+            if (!button4locked) {
+                document.getElementById("button4").style.color = "green";
+                button4locked = true;
+                button4value = document.getElementById("button4").innerText;
+                checkifwin();
+            } else {
+                document.getElementById("button4").style.color = "black";
+                button4locked = false;
+            }
         }
     }
     function button5() {
-        if (!button5locked) {
-            document.getElementById("button5").style.color = "green";
-            button5locked = true;
-            button5value = document.getElementById("button5").innerText;
-            checkifwin();
-        } else {
-            document.getElementById("button5").style.color = "black";
-            button5locked = false;
+        if (gamehasstarted) {
+            if (!button5locked) {
+                document.getElementById("button5").style.color = "green";
+                button5locked = true;
+                button5value = document.getElementById("button5").innerText;
+                checkifwin();
+            } else {
+                document.getElementById("button5").style.color = "black";
+                button5locked = false;
+            }
         }
     }
     function button6() {
-        if (!button6locked) {
-            document.getElementById("button6").style.color = "green";
-            button6locked = true;
-            button6value = document.getElementById("button6").innerText;
-            checkifwin();
-        } else {
-            document.getElementById("button6").style.color = "black";
-            button6locked = false;
+        if (gamehasstarted) {
+            if (!button6locked) {
+                document.getElementById("button6").style.color = "green";
+                button6locked = true;
+                button6value = document.getElementById("button6").innerText;
+                checkifwin();
+            } else {
+                document.getElementById("button6").style.color = "black";
+                button6locked = false;
+            }
         }
     }
     function button7() {
-        if (!button7locked) {
-            document.getElementById("button7").style.color = "green";
-            button7locked = true;
-            button7value = document.getElementById("button7").innerText;
-            checkifwin();
-        } else {
-            document.getElementById("button7").style.color = "black";
-            button7locked = false;
+        if (gamehasstarted) {
+            if (!button7locked) {
+                document.getElementById("button7").style.color = "green";
+                button7locked = true;
+                button7value = document.getElementById("button7").innerText;
+                checkifwin();
+            } else {
+                document.getElementById("button7").style.color = "black";
+                button7locked = false;
+            }
         }
     }
     function button8() {
-        if (!button8locked) {
-            document.getElementById("button8").style.color = "green";
-            button8locked = true;
-            button8value = document.getElementById("button8").innerText;
-            checkifwin();
-        } else {
-            document.getElementById("button8").style.color = "black";
-            button8locked = false;
+        if (gamehasstarted) {
+            if (!button8locked) {
+                document.getElementById("button8").style.color = "green";
+                button8locked = true;
+                button8value = document.getElementById("button8").innerText;
+                checkifwin();
+            } else {
+                document.getElementById("button8").style.color = "black";
+                button8locked = false;
+            }
         }
     }
     function button9() {
-        if (!button9locked) {
-            document.getElementById("button9").style.color = "green";
-            button9locked = true;
-            button9value = document.getElementById("button9").innerText;
-            checkifwin();
-        } else {
-            document.getElementById("button9").style.color = "black";
-            button9locked = false;
+        if (gamehasstarted) {
+            if (!button9locked) {
+                document.getElementById("button9").style.color = "green";
+                button9locked = true;
+                button9value = document.getElementById("button9").innerText;
+                checkifwin();
+            } else {
+                document.getElementById("button9").style.color = "black";
+                button9locked = false;
+            }
         }
     }
     function button10() {
-        if (!button10locked) {
-            document.getElementById("button10").style.color = "green";
-            button10locked = true;
-            button10value = document.getElementById("button10").innerText;
-            checkifwin();
-        } else {
-            document.getElementById("button10").style.color = "black";
-            button10locked = false;
+        if (gamehasstarted) {
+            if (!button10locked) {
+                document.getElementById("button10").style.color = "green";
+                button10locked = true;
+                button10value = document.getElementById("button10").innerText;
+                checkifwin();
+            } else {
+                document.getElementById("button10").style.color = "black";
+                button10locked = false;
+            }
         }
     }
 </script>

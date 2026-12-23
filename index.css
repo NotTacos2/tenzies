@@ -1,0 +1,23 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: rgb(13, 72, 145);
+    
+}
+
+h1 {
+    color: white;
+}
+
+p {
+    color: white;
+}
+
+button {
+    color: rgb(0, 0, 0);
+}
+
+#rerollbutton {
+    position: absolute;
+    top: 160px;
+    left: 8px;
+}

@@ -36,3 +36,15 @@ label {
     position: relative;
     top: 30px;
 }
+
+#stylelabel {
+    position: relative;
+    top: 70px;
+    left: -250px;
+}
+
+#style {
+    position: relative;
+    top: 70px;
+    left: -250px;
+}

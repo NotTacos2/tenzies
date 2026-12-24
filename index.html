@@ -28,11 +28,15 @@
         <option value="ten">10 dices</option>
         <option value="five">5 dices</option>
     </select>
+    <label for="style" id="stylelabel">What's your style:</label>
+    <select id="style">
+        <option value="standard">Standard</option>
+        <option value="heads">Heads or Tails</option>
+    </select>
 </body>
 <script>
-    let isitfive = false;
-    let isitten = true; // default
     let choice = document.getElementById("choice").value;
+    let stylechoice = document.getElementById("style").value;
     const pregen = Math.floor(Math.random() * 10) + 1;
     document.getElementById("button1").innerText = pregen;
     const pregen2 = Math.floor(Math.random() * 10) + 1;
@@ -76,7 +80,6 @@
     let gamehasstarted = false;
     let istimerrunning = false;
     let time = 0;
-    let finishedtime = 0;
     function checkifwin() {
         if (choice === 'ten') {
             if (button1value == button2value && button2value == button3value && button3value == button4value && button4value == button5value && button5value == button6value && button6value == button7value && button7value == button8value && button8value == button9value && button9value == button10value) {
@@ -105,6 +108,7 @@
     function reroll() {
         if (gamehasstarted == false) {
             choice = document.getElementById("choice").value;
+            stylechoice = document.getElementById("style").value;
             gamehasstarted = true;
             if (choice == 'five') {
                 document.getElementById("button6").style.display = "none";
@@ -115,50 +119,102 @@
             }
             document.getElementById("choicelabel").style.display = "none";
             document.getElementById("choice").style.display = "none";
+            document.getElementById("stylelabel").style.display = "none";
+            document.getElementById("style").style.display = "none";
             document.getElementById("startText").textContent = `Roll until all dices are the same. Click each dice to freeze it at its current value between rolls. Timer: ${time}`;
             if (!istimerrunning) {
                 istimerrunning = true;
                 setTimeout(timer, 1000);
             }
         }
-        const gen = Math.floor(Math.random() * 10) + 1;
+        let gen;
+        if (stylechoice === 'heads') {
+            gen = Math.random() < 0.5 ? "Heads" : "Tails";
+        } else {
+            gen = Math.floor(Math.random() * 10) + 1;
+        }
         if (!button1locked) {
             document.getElementById("button1").innerText = gen;
         }
-        const gen2 = Math.floor(Math.random() * 10) + 1;
+        let gen2;
+        if (stylechoice === 'heads') {
+            gen2 = Math.random() < 0.5 ? "Heads" : "Tails";
+        } else {
+            gen2 = Math.floor(Math.random() * 10) + 1;
+        }
         if (!button2locked) {
             document.getElementById("button2").innerText = gen2;
         }
-        const gen3 = Math.floor(Math.random() * 10) + 1;
+        let gen3;
+        if (stylechoice === 'heads') {
+            gen3 = Math.random() < 0.5 ? "Heads" : "Tails";
+        } else {
+            gen3 = Math.floor(Math.random() * 10) + 1;
+        }
         if (!button3locked) {
             document.getElementById("button3").innerText = gen3;
         }
-        const gen4 = Math.floor(Math.random() * 10) + 1;
+        let gen4;
+        if (stylechoice === 'heads') {
+            gen4 = Math.random() < 0.5 ? "Heads" : "Tails";
+        } else {
+            gen4 = Math.floor(Math.random() * 10) + 1;
+        }
         if (!button4locked) {
             document.getElementById("button4").innerText = gen4;
         }
-        const gen5 = Math.floor(Math.random() * 10) + 1;
+        let gen5;
+        if (stylechoice === 'heads') {
+            gen5 = Math.random() < 0.5 ? "Heads" : "Tails";
+        } else {
+            gen5 = Math.floor(Math.random() * 10) + 1;
+        }
         if (!button5locked) {
             document.getElementById("button5").innerText = gen5;
         }
         if (choice === 'ten') {
-            const gen6 = Math.floor(Math.random() * 10) + 1;
+            let gen6;
+            if (stylechoice === 'heads') {
+                gen6 = Math.random() < 0.5 ? "Heads" : "Tails";
+            } else {
+                gen6 = Math.floor(Math.random() * 10) + 1;
+            }
             if (!button6locked) {
                 document.getElementById("button6").innerText = gen6;
             }
-            const gen7 = Math.floor(Math.random() * 10) + 1;
+            let gen7;
+            if (stylechoice === 'heads') {
+                gen7 = Math.random() < 0.5 ? "Heads" : "Tails";
+            } else {
+                gen7 = Math.floor(Math.random() * 10) + 1;
+            }
             if (!button7locked) {
                 document.getElementById("button7").innerText = gen7;
             }
-            const gen8 = Math.floor(Math.random() * 10) + 1;
+            let gen8;
+            if (stylechoice === 'heads') {
+                gen8 = Math.random() < 0.5 ? "Heads" : "Tails";
+            } else {
+                gen8 = Math.floor(Math.random() * 10) + 1;
+            }
             if (!button8locked) {
                 document.getElementById("button8").innerText = gen8;
             }
-            const gen9 = Math.floor(Math.random() * 10) + 1;
+            let gen9;
+            if (stylechoice === 'heads') {
+                gen9 = Math.random() < 0.5 ? "Heads" : "Tails";
+            } else {
+                gen9 = Math.floor(Math.random() * 10) + 1;
+            }
             if (!button9locked) {
                 document.getElementById("button9").innerText = gen9;
             }
-            const gen10 = Math.floor(Math.random() * 10) + 1;
+            let gen10;
+            if (stylechoice === 'heads') {
+                gen10 = Math.random() < 0.5 ? "Heads" : "Tails";
+            } else {
+                gen10 = Math.floor(Math.random() * 10) + 1;
+            }
             if (!button10locked) {
                 document.getElementById("button10").innerText = gen10;
             }

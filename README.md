@@ -1,6 +1,8 @@
 # Tenzies
 This is basically my recreation of the game [Tenzis](https://ilovetenzi.com/rules/) for dice gamers. It is made with HTML/CSS/JS.
 
+![Showcase](tenziesshow.png)
+
 ## Website link (Demo)
 [Website](https://nottacos2.github.io/tenzies/)
 

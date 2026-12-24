@@ -74,20 +74,33 @@
     let button10locked = false;
     let button10value = pregen10;
     let gamehasstarted = false;
+    let istimerrunning = false;
+    let time = 0;
+    let finishedtime = 0;
     function checkifwin() {
         if (choice === 'ten') {
             if (button1value == button2value && button2value == button3value && button3value == button4value && button4value == button5value && button5value == button6value && button6value == button7value && button7value == button8value && button8value == button9value && button9value == button10value) {
                 if (gamehasstarted) { // just in case, if you actually got these all before the game even started then I would be shocked
-                    document.getElementById("winh").textContent = "You win!";
+                    istimerrunning = false;
+                    document.getElementById("winh").textContent = `You win! Your time was ${time} seconds!`;
                 }
             }
         } else if (choice === 'five') {
             if (button1value == button2value && button2value == button3value && button3value == button4value && button4value == button5value) {
                 if (gamehasstarted) { // just in case, if you actually got these all before the game even started then I would be shocked
-                    document.getElementById("winh").textContent = "You win!";
+                    istimerrunning = false;
+                    document.getElementById("winh").textContent = `You win! Your time was ${time} seconds!`;
                 }
             }
         }
+    }
+    function timer() {
+        if (!istimerrunning) {
+            return;
+        }
+        time += 1;
+        document.getElementById("startText").textContent = `Roll until all dices are the same. Click each dice to freeze it at its current value between rolls. Timer: ${time}`;
+        setTimeout(timer, 1000);
     }
     function reroll() {
         if (gamehasstarted == false) {
@@ -102,7 +115,11 @@
             }
             document.getElementById("choicelabel").style.display = "none";
             document.getElementById("choice").style.display = "none";
-            document.getElementById("startText").textContent = "Roll until all dices are the same. Click each dice to freeze it at its current value between rolls.";
+            document.getElementById("startText").textContent = `Roll until all dices are the same. Click each dice to freeze it at its current value between rolls. Timer: ${time}`;
+            if (!istimerrunning) {
+                istimerrunning = true;
+                setTimeout(timer, 1000);
+            }
         }
         const gen = Math.floor(Math.random() * 10) + 1;
         if (!button1locked) {
